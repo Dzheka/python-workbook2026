@@ -1,12 +1,30 @@
-For 10 simulations:
-Initialize consecutive count = 1
-Flip coin and store result
-Display flip
-Keep flipping until 3 consecutive same outcomes:
-Generate new flip
-Display flip
-If same as previous: increment consecutive count
-If different: reset consecutive count to 1
-Update previous flip
-Display flip count
-Calculate and display average
+import random
+
+total = 0
+
+for i in range(10):
+    previous = random.choice("HT")
+    print(previous, end=" ")
+
+    consecutive = 1
+    flips = 1
+
+    while consecutive < 3:
+        current = random.choice("HT")
+        print(current, end=" ")
+
+        flips += 1
+
+        if current == previous:
+            consecutive += 1
+        else:
+            consecutive = 1
+
+        previous = current
+
+    print(f"({flips} flips)")
+    total += flips
+
+average = total / 10
+
+print(f"On average, {average} flips were needed.")
