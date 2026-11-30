@@ -1,17 +1,26 @@
-def convert_all(items: list[str]) -> tuple[list[int], list[str]]:
-    numbers: list[int] = []
-    bad: list[str] = []
+def error_name(func) -> str:
+    try:
+        func()
+    except Exception as e:
+        return e.__class__.__name__
+    else:
+        return 'OK'
 
-    for item in items:
-        try:
-            numbers.append(int(item))
-        except ValueError:
-            bad.append(item)
 
-    return numbers, bad
+
+def divide_by_zero():
+    return 1 / 0
+
+
+def bad_number():
+    return int("abc")
+
+
+def fine():
+    return 42
 
 
 if __name__ == "__main__":
-    print(convert_all(["1", "2", "3"]))  # ([1, 2, 3], [])
-    print(convert_all(["1", "x", "3", "4.5"]))  # ([1, 3], ['x', '4.5'])
-    print(convert_all([]))  # ([], [])
+    print(error_name(divide_by_zero))  # ZeroDivisionError
+    print(error_name(bad_number))  # ValueError
+    print(error_name(fine))  # OK
