@@ -1,6 +1,13 @@
 def retry(func, attempts: int):
-    pass
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
 
+    for _ in range(attempts):
+        try:
+            return func()
+        except Exception:
+            if _ == attempts - 1:
+                raise
 
 calls = 0
 
