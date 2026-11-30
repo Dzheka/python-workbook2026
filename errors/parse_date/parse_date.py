@@ -1,13 +1,16 @@
 def is_leap_year(year: int) -> bool:
     return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
 
+
 def parse_date(text: str) -> tuple[int, int, int]:
     parts = text.split(".")
+    if len(parts) != 3:
+        raise ValueError("bad format")
 
     try:
         day, month, year = map(int, parts)
-    except ValueError:
-        print('bad format')
+    except ValueError as exc:
+        raise ValueError("bad format") from exc
 
     if not (1 <= month <= 12):
         raise ValueError("bad month")
@@ -21,9 +24,6 @@ def parse_date(text: str) -> tuple[int, int, int]:
         raise ValueError("bad day")
 
     return day, month, year
-
-
-
 
 
 if __name__ == "__main__":
