@@ -1,0 +1,4 @@
+1 H Hydrogen
+2 He Helium
+6 C Carbon
+8 O Oxygen
