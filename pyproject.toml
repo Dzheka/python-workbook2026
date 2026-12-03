@@ -26,6 +26,7 @@ packages = [
     "dicts",
     "errors",
     "files",
+    "recursions",
     "quiz",
 ]
 
