@@ -23,6 +23,10 @@ packages = [
     "functions",
     "lists",
     "sets",
+    "dicts",
+    "errors",
+    "files",
+    "recursions",
     "quiz",
 ]
 
@@ -36,8 +40,3 @@ dev = [
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
 pythonpath = ["."]
-
-[tool.uv.workspace]
-members = [
-    "first-project",
-]

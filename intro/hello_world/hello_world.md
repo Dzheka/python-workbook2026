@@ -7,7 +7,5 @@ Write your first Python program that displays a simple message.
 **Example 1:**
 
 ```
-print("Hello, World!)
-
- 
-
+Hello, World!
+```
